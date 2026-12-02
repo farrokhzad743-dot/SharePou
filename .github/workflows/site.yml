@@ -1,0 +1,30 @@
+name: Site
+on:
+  push:
+    paths: ['index.html', 'logo.svg', 'CNAME', '.github/workflows/site.yml']
+  workflow_run:
+    workflows: [Android, Windows]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble site (the downloads live on the site itself)
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir _site
+          cp index.html logo.svg logo.png CNAME _site/
+          gh release download latest --dir _site --pattern 'SharePou-*' || echo "no builds yet"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+      - id: d
+        uses: actions/deploy-pages@v4

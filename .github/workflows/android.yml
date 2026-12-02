@@ -1,0 +1,38 @@
+name: Android
+on:
+  push:
+    paths: ['MainActivity.java', 'AndroidManifest.xml', 'build.gradle', 'settings.gradle', 'gradle.properties', 'logo.png', 'sharepou.jks', '.github/workflows/android.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - name: Prepare sources and launcher icons
+        run: |
+          mkdir -p build-src/ir/pouone/sharepou
+          cp MainActivity.java build-src/ir/pouone/sharepou/
+          for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            mkdir -p build-res/mipmap-${d%%:*}
+            convert logo.png -resize ${d##*:}x${d##*:} build-res/mipmap-${d%%:*}/ic_launcher.png
+          done
+      - run: gradle assembleRelease --no-daemon --stacktrace
+      - name: Check the APK
+        run: |
+          APK=$(ls build/outputs/apk/release/*.apk | head -1)
+          cp "$APK" SharePou-android.apk
+          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)/apksigner verify --verbose SharePou-android.apk | head -5
+          ls -l SharePou-android.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: SharePou-android, path: SharePou-android.apk }
+      - name: Publish to the "latest" release
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release create latest --title "SharePou" --notes "Latest builds" --target "$GITHUB_SHA" || true
+          gh release upload latest SharePou-android.apk --clobber
