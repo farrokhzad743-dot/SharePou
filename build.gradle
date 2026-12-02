@@ -1,0 +1,38 @@
+plugins { id 'com.android.application' version '8.5.2' }
+
+android {
+    namespace 'ir.pouone.sharepou'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'ir.pouone.sharepou'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+    // Flat repo: CI copies MainActivity.java into build-src/ and builds icons from logo.png into build-res/.
+    sourceSets.main {
+        manifest.srcFile 'AndroidManifest.xml'
+        java.srcDirs = ['build-src']
+        res.srcDirs = ['build-res']
+    }
+    signingConfigs {
+        release {
+            storeFile file('sharepou.jks')
+            storePassword 'sharepou'
+            keyAlias 'sharepou'
+            keyPassword 'sharepou'
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+    lint { abortOnError false; checkReleaseBuilds false }
+}
+
+dependencies {
+    implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
+}

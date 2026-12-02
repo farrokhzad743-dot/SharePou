@@ -1,0 +1,4 @@
+qrcode==7.4.2
+pystray==0.19.5
+Pillow
+pyinstaller

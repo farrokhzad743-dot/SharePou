@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>SharePou</title>
+<meta name="description" content="Send files between phone and Windows over your own network. No internet, no account.">
+<link rel="icon" href="logo.svg">
+<style>
+:root{--bg:#fff;--ink:#0b1030;--mut:#5d6591;--line:#e3e8fb;--pri:#0019b1;--on:#fff;--soft:#f4f6ff}
+:root[data-theme=dark]{--bg:#070b24;--ink:#eef0ff;--mut:#9aa3d6;--line:#1b2459;--pri:#5068ff;--soft:#0d1337}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 Vazirmatn,"Segoe UI",Tahoma,system-ui,sans-serif}
+.w{max-width:640px;margin:0 auto;padding:20px}
+nav{display:flex;gap:8px;justify-content:flex-end;padding-top:4px}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:6px 14px;text-decoration:none;display:inline-block;line-height:1.7}
+.btn.p{background:var(--pri);color:var(--on);border-color:var(--pri);padding:12px 26px;font-size:17px}
+.btn.off{opacity:.45;pointer-events:none}
+header{text-align:center;padding:48px 0 28px}
+header img{width:96px;height:96px;border-radius:24px}
+h1{margin:16px 0 4px;font-size:34px}
+header p{margin:0 auto;max-width:440px;color:var(--mut)}
+.dl{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:28px 0 8px}
+.small{text-align:center;color:var(--mut);font-size:13px}
+.menu{display:grid;gap:10px;margin:36px 0}
+.menu button{text-align:start;padding:14px 18px;font-size:16px;background:var(--soft)}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 0 36px}
+footer a{color:var(--pri)}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);max-width:520px;width:calc(100% - 32px);padding:22px;font:inherit}
+dialog::backdrop{background:rgba(5,8,30,.55)}
+dialog h2{margin:0 0 8px;font-size:20px}
+dialog ol,dialog ul{padding-inline-start:22px;margin:8px 0}
+dialog .x{float:inline-end}
+[data-l]{display:none}
+html[lang=fa] [data-l=fa],html[lang=en] [data-l=en]{display:revert}
+</style>
+</head>
+<body>
+<div class="w">
+<nav><button id="lang">English</button><button id="theme" aria-label="theme">◐</button></nav>
+
+<header>
+ <img src="logo.svg" alt="SharePou">
+ <h1>SharePou</h1>
+ <p data-l="fa">انتقال سریع فایل بین موبایل و ویندوز، روی شبکهٔ خودتان. بدون اینترنت، بدون حساب کاربری.</p>
+ <p data-l="en">Fast file transfer between phone and Windows over your own network. No internet, no account.</p>
+ <div class="dl">
+  <a class="btn p" id="dlw" href="SharePou-windows-x64.exe" download><span data-l="fa">دانلود برای ویندوز</span><span data-l="en">Download for Windows</span></a>
+  <a class="btn p" id="dla" href="SharePou-android.apk" download><span data-l="fa">دانلود برای اندروید</span><span data-l="en">Download for Android</span></a>
+ </div>
+ <div class="small"><span data-l="fa">ویندوز ۱۰ و ۱۱ · اندروید ۷ به بالا · رایگان</span><span data-l="en">Windows 10/11 · Android 7+ · Free</span></div>
+</header>
+
+<div class="menu">
+ <button data-open="how"><span data-l="fa">روش کار</span><span data-l="en">How it works</span></button>
+ <button data-open="sec"><span data-l="fa">امنیت و حریم خصوصی</span><span data-l="en">Security and privacy</span></button>
+ <button data-open="help"><span data-l="fa">راهنمای نصب و رفع مشکل</span><span data-l="en">Install and troubleshooting</span></button>
+ <button data-open="lic"><span data-l="fa">مجوز</span><span data-l="en">License</span></button>
+</div>
+
+<footer><a href="https://pouone.ir">pouone.ir</a></footer>
+</div>
+
+<dialog id="how"><button class="x" data-close>✕</button>
+<h2><span data-l="fa">روش کار</span><span data-l="en">How it works</span></h2>
+<ol data-l="fa"><li>برنامه را روی ویندوز باز کنید؛ یک صفحه با کد QR نمایش داده می‌شود.</li><li>برنامه را روی موبایل باز کنید و QR را اسکن کنید.</li><li>فایل‌ها را در هر دو جهت بفرستید. از هر برنامه‌ای در موبایل هم می‌توانید «اشتراک‌گذاری ← SharePou» بزنید.</li></ol>
+<ol data-l="en"><li>Open the app on Windows; a page with a QR code appears.</li><li>Open the app on your phone and scan the QR code.</li><li>Send files both ways. You can also use "Share → SharePou" from any phone app.</li></ol>
+<p class="small"><span data-l="fa">موبایل و کامپیوتر باید به یک Wi-Fi وصل باشند، یا موبایل به هات‌اسپات کامپیوتر.</span><span data-l="en">Phone and PC must share one Wi-Fi, or the phone joins the PC's hotspot.</span></p>
+</dialog>
+
+<dialog id="sec"><button class="x" data-close>✕</button>
+<h2><span data-l="fa">امنیت و حریم خصوصی</span><span data-l="en">Security and privacy</span></h2>
+<ul data-l="fa"><li>فایل‌ها مستقیم بین دو دستگاه می‌روند و از هیچ سرور بیرونی عبور نمی‌کنند.</li><li>هر اتصال با یک رمز ۶ رقمی (داخل QR) محافظت می‌شود و با «رمز جدید» همهٔ اتصال‌ها قطع می‌شوند.</li><li>بعد از چند رمز اشتباه، ورود موقتاً قفل می‌شود.</li><li>هیچ حساب کاربری، تبلیغ یا ردیابی‌ای وجود ندارد.</li></ul>
+<ul data-l="en"><li>Files go straight between your two devices, never through an outside server.</li><li>Every connection is protected by a 6-digit PIN (inside the QR). "New PIN" disconnects everyone.</li><li>Too many wrong PINs lock sign-in for a minute.</li><li>No account, no ads, no tracking.</li></ul>
+<p class="small"><span data-l="fa">ارتباط روی شبکهٔ محلی است؛ در Wi-Fi عمومی و ناشناس از برنامه استفاده نکنید.</span><span data-l="en">Traffic stays on your local network. Avoid public Wi-Fi you don't trust.</span></p>
+</dialog>
+
+<dialog id="help"><button class="x" data-close>✕</button>
+<h2><span data-l="fa">نصب و رفع مشکل</span><span data-l="en">Install and troubleshooting</span></h2>
+<ul data-l="fa"><li><b>ویندوز:</b> فایل را اجرا کنید. اگر SmartScreen هشدار داد: «More info ← Run anyway». در پنجرهٔ فایروال، «Private networks» را مجاز کنید.</li><li><b>اندروید:</b> فایل APK را باز کنید و نصب از منبع ناشناس را برای مرورگر مجاز کنید.</li><li><b>وصل نمی‌شود؟</b> هر دو دستگاه روی یک Wi-Fi باشند، VPN موبایل را موقتاً خاموش کنید، یا نشانی و رمز را دستی وارد کنید.</li><li>فایل‌های دریافتی: <span dir="ltr">Downloads\SharePou</span></li></ul>
+<ul data-l="en"><li><b>Windows:</b> run the file. If SmartScreen warns: More info → Run anyway. Allow "Private networks" in the firewall prompt.</li><li><b>Android:</b> open the APK and allow installs from this source.</li><li><b>Can't connect?</b> Same Wi-Fi on both, turn the phone VPN off for a moment, or enter the address and PIN manually.</li><li>Received files: Downloads\SharePou</li></ul>
+</dialog>
+
+<dialog id="lic"><button class="x" data-close>✕</button>
+<h2><span data-l="fa">مجوز</span><span data-l="en">License</span></h2>
+<p data-l="fa">SharePou رایگان است و برای استفادهٔ شخصی و کاری آزاد است. تغییر نام یا فروش مجدد بدون اجازه مجاز نیست. برنامه «همان‌طور که هست» ارائه می‌شود.</p>
+<p data-l="en">SharePou is free for personal and work use. Renaming or reselling it without permission is not allowed. Provided "as is".</p>
+</dialog>
+
+<script>
+var d=document.documentElement,L="fa",Th="";
+try{L=localStorage.getItem("sp-l")||"fa";Th=localStorage.getItem("sp-t")||""}catch(e){L="fa"}
+function apply(){d.lang=L;d.dir=L=="fa"?"rtl":"ltr";document.getElementById("lang").textContent=L=="fa"?"English":"فارسی";
+ var dark=Th?Th=="dark":matchMedia("(prefers-color-scheme:dark)").matches;d.setAttribute("data-theme",dark?"dark":"light")}
+document.getElementById("lang").onclick=function(){L=L=="fa"?"en":"fa";try{localStorage.setItem("sp-l",L)}catch(e){}apply()};
+document.getElementById("theme").onclick=function(){Th=d.getAttribute("data-theme")=="dark"?"light":"dark";try{localStorage.setItem("sp-t",Th)}catch(e){}apply()};
+document.querySelectorAll("[data-open]").forEach(function(b){b.onclick=function(){document.getElementById(b.dataset.open).showModal()}});
+document.querySelectorAll("dialog").forEach(function(dl){
+ dl.addEventListener("click",function(e){if(e.target===dl||e.target.hasAttribute("data-close"))dl.close()})});
+apply();
+// grey out a download button if the file is not on the site yet
+["dlw","dla"].forEach(function(id){var a=document.getElementById(id);
+ fetch(a.getAttribute("href"),{method:"HEAD"}).then(function(r){if(!r.ok)a.classList.add("off")}).catch(function(){})});
+</script>
+</body>
+</html>
