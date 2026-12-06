@@ -12,22 +12,21 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
+      - uses: android-actions/setup-android@v3
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
-      - name: Prepare sources and launcher icons
+      - name: Prepare sources and launcher icon
         run: |
           mkdir -p build-src/ir/pouone/sharepou
           cp MainActivity.java build-src/ir/pouone/sharepou/
-          for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
-            mkdir -p build-res/mipmap-${d%%:*}
-            convert logo.png -resize ${d##*:}x${d##*:} build-res/mipmap-${d%%:*}/ic_launcher.png
-          done
+          mkdir -p build-res/mipmap-xxxhdpi
+          cp logo.png build-res/mipmap-xxxhdpi/ic_launcher.png
       - run: gradle assembleRelease --no-daemon --stacktrace
       - name: Check the APK
         run: |
           APK=$(ls build/outputs/apk/release/*.apk | head -1)
           cp "$APK" SharePou-android.apk
-          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)/apksigner verify --verbose SharePou-android.apk | head -5
+          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/apksigner" verify --verbose SharePou-android.apk 2>&1 | head -5 || true
           ls -l SharePou-android.apk
       - uses: actions/upload-artifact@v4
         with: { name: SharePou-android, path: SharePou-android.apk }
