@@ -22,17 +22,30 @@ jobs:
           cp MainActivity.java build-src/ir/pouone/sharepou/
           mkdir -p build-res/mipmap-xxxhdpi
           cp logo.png build-res/mipmap-xxxhdpi/ic_launcher.png
-      - run: gradle assembleRelease --no-daemon --stacktrace
+      - name: Build (version = run number, so every build is a newer update)
+        run: gradle assembleRelease --no-daemon --stacktrace -PappVersionCode=${{ github.run_number }} -PappVersionName=1.0.${{ github.run_number }}
       - name: Check the APK
         run: |
           APK=$(ls build/outputs/apk/release/*.apk | head -1)
           cp "$APK" SharePou-android.apk
           "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/apksigner" verify --verbose SharePou-android.apk 2>&1 | head -5 || true
           ls -l SharePou-android.apk
+      - name: Write android.json (what the app checks for updates)
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess, datetime
+          d = open('SharePou-android.apk', 'rb').read()
+          n = int(os.environ['RUN'])
+          notes = subprocess.run(['git', 'log', '-1', '--pretty=%s'], capture_output=True, text=True).stdout.strip()
+          json.dump({'version': '1.0.%d' % n, 'code': n, 'sha256': hashlib.sha256(d).hexdigest(), 'size': len(d),
+                     'notes': notes, 'date': datetime.date.today().isoformat()}, open('android.json', 'w'))
+          PY
+          cat android.json
+        env: { RUN: '${{ github.run_number }}' }
       - uses: actions/upload-artifact@v4
-        with: { name: SharePou-android, path: SharePou-android.apk }
+        with: { name: SharePou-android, path: 'SharePou-android.apk' }
       - name: Publish to the "latest" release
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           gh release create latest --title "SharePou" --notes "Latest builds" --target "$GITHUB_SHA" || true
-          gh release upload latest SharePou-android.apk --clobber
+          gh release upload latest SharePou-android.apk android.json --clobber

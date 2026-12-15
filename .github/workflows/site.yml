@@ -22,7 +22,7 @@ jobs:
         run: |
           mkdir _site
           cp index.html logo.svg logo.png CNAME _site/
-          gh release download latest --dir _site --pattern 'SharePou-*' || echo "no builds yet"
+          gh release download latest --dir _site --pattern 'SharePou-*' --pattern '*.json' || echo "no builds yet"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
