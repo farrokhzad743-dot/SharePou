@@ -8,49 +8,72 @@
 <meta name="description" content="Send files between phone and Windows over your own network. No internet, no account.">
 <link rel="icon" href="logo.svg">
 <style>
-:root{--bg:#fff;--ink:#0b1030;--mut:#5d6591;--line:#e3e8fb;--pri:#0019b1;--on:#fff;--soft:#f4f6ff}
-:root[data-theme=dark]{--bg:#070b24;--ink:#eef0ff;--mut:#9aa3d6;--line:#1b2459;--pri:#5068ff;--soft:#0d1337}
+:root{--bg:#f2f4ff;--bg2:#dfe5ff;--card:#fff;--ink:#0b1030;--mut:#5d6591;--line:#e3e8fb;--pri:#0019b1;--pri2:#3a56ff;--on:#fff;--soft:#f4f6ff;--sh:0 12px 34px rgba(0,25,177,.1)}
+:root[data-theme=dark]{--bg:#050820;--bg2:#0b1342;--card:#0d1338;--ink:#eef0ff;--mut:#9aa3d6;--line:#1b2459;--pri:#5b75ff;--pri2:#7b8fff;--soft:#111946;--sh:0 12px 34px rgba(0,0,0,.4)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 Vazirmatn,"Segoe UI",Tahoma,system-ui,sans-serif}
-.w{max-width:640px;margin:0 auto;padding:20px}
-nav{display:flex;gap:8px;justify-content:flex-end;padding-top:4px}
-button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:6px 14px;text-decoration:none;display:inline-block;line-height:1.7}
-.btn.p{background:var(--pri);color:var(--on);border-color:var(--pri);padding:12px 26px;font-size:17px}
+body{margin:0;background:radial-gradient(1000px 500px at 80% -10%,var(--bg2),transparent 70%),var(--bg);color:var(--ink);font:16px/1.8 Vazirmatn,"Segoe UI",Tahoma,system-ui,sans-serif}
+.w{max-width:900px;margin:0 auto;padding:16px 20px}
+nav{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:4px 0}
+nav .b{display:flex;gap:10px;align-items:center;font-weight:800;font-size:19px}
+nav .b img{width:34px;height:34px;border-radius:10px}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.7}
+.btn.p{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0;padding:13px 26px;font-size:17px;font-weight:700;box-shadow:0 8px 22px rgba(0,25,177,.3);flex-direction:column;gap:0}
+.btn.p small{font-weight:400;opacity:.85;font-size:12.5px}
 .btn.off{opacity:.45;pointer-events:none}
-header{text-align:center;padding:48px 0 28px}
-header img{width:96px;height:96px;border-radius:24px}
-h1{margin:16px 0 4px;font-size:34px}
-header p{margin:0 auto;max-width:440px;color:var(--mut)}
-.dl{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:28px 0 8px}
+header{text-align:center;padding:44px 0 20px}
+header img{width:104px;height:104px;border-radius:28px;box-shadow:0 14px 34px rgba(0,25,177,.35)}
+h1{margin:18px 0 6px;font-size:40px;line-height:1.3}
+header p{margin:0 auto;max-width:520px;color:var(--mut);font-size:17px}
+.dl{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:30px 0 10px}
 .small{text-align:center;color:var(--mut);font-size:13px}
-.menu{display:grid;gap:10px;margin:36px 0}
-.menu button{text-align:start;padding:14px 18px;font-size:16px;background:var(--soft)}
-footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 0 36px}
+.feat{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:34px 0}
+.f{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh)}
+.f i{display:flex;width:44px;height:44px;border-radius:14px;align-items:center;justify-content:center;font-style:normal;font-size:22px;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));margin-bottom:10px}
+.f b{display:block;margin-bottom:2px}.f span{color:var(--mut);font-size:14.5px;line-height:1.7}
+.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));counter-reset:s;margin:10px 0 30px}
+.steps div{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:16px 16px 16px 16px;counter-increment:s}
+.steps div::before{content:counter(s);display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--pri);color:#fff;align-items:center;justify-content:center;font-weight:700;margin-inline-end:8px}
+.menu{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px 0 30px}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:16px 0 36px}
 footer a{color:var(--pri)}
-dialog{border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);max-width:520px;width:calc(100% - 32px);padding:22px;font:inherit}
+dialog{border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);max-width:540px;width:calc(100% - 32px);padding:22px;font:inherit}
 dialog::backdrop{background:rgba(5,8,30,.55)}
 dialog h2{margin:0 0 8px;font-size:20px}
 dialog ol,dialog ul{padding-inline-start:22px;margin:8px 0}
 dialog .x{float:inline-end}
 [data-l]{display:none}
 html[lang=fa] [data-l=fa],html[lang=en] [data-l=en]{display:revert}
+html[lang=fa] [data-l=en],html[lang=en] [data-l=fa]{display:none!important}
 </style>
 </head>
 <body>
 <div class="w">
-<nav><button id="lang">English</button><button id="theme" aria-label="theme">◐</button></nav>
+<nav><div class="b"><img src="logo.svg" alt="">SharePou</div><div><button id="lang">English</button> <button id="theme" aria-label="theme">◐</button></div></nav>
 
 <header>
  <img src="logo.svg" alt="SharePou">
  <h1>SharePou</h1>
- <p data-l="fa">انتقال سریع فایل بین موبایل و ویندوز، روی شبکهٔ خودتان. بدون اینترنت، بدون حساب کاربری.</p>
- <p data-l="en">Fast file transfer between phone and Windows over your own network. No internet, no account.</p>
+ <p data-l="fa">انتقال سریع فایل و متن بین موبایل و ویندوز، روی شبکهٔ خودتان. بدون اینترنت، بدون حساب کاربری.</p>
+ <p data-l="en">Fast file and text transfer between phone and Windows over your own network. No internet, no account.</p>
  <div class="dl">
-  <a class="btn p" id="dlw" href="SharePou-windows-x64.exe" download><span data-l="fa">دانلود برای ویندوز</span><span data-l="en">Download for Windows</span></a>
-  <a class="btn p" id="dla" href="SharePou-android.apk" download><span data-l="fa">دانلود برای اندروید</span><span data-l="en">Download for Android</span></a>
+  <a class="btn p" id="dlw" href="SharePou-windows-x64.exe" download><span data-l="fa">دانلود برای ویندوز</span><span data-l="en">Download for Windows</span><small id="vw"></small></a>
+  <a class="btn p" id="dla" href="SharePou-android.apk" download><span data-l="fa">دانلود برای اندروید</span><span data-l="en">Download for Android</span><small id="va"></small></a>
  </div>
- <div class="small"><span data-l="fa">ویندوز ۱۰ و ۱۱ · اندروید ۷ به بالا · رایگان</span><span data-l="en">Windows 10/11 · Android 7+ · Free</span></div>
+ <div class="small"><span data-l="fa">ویندوز ۱۰ و ۱۱ · اندروید ۷ به بالا · رایگان · بروزرسانی خودکار داخل برنامه</span><span data-l="en">Windows 10/11 · Android 7+ · Free · Updates itself from inside the app</span></div>
 </header>
+
+<div class="feat">
+ <div class="f"><i>⚡</i><b data-l="fa">سریع</b><b data-l="en">Fast</b><span data-l="fa">مستقیم روی Wi-Fi؛ سرعت شبکهٔ خودتان، نه اینترنت.</span><span data-l="en">Straight over Wi-Fi at your network's speed, not the internet's.</span></div>
+ <div class="f"><i>🔗</i><b data-l="fa">یک‌بار جفت‌سازی</b><b data-l="en">Pair once</b><span data-l="fa">QR را یک بار اسکن کنید؛ بعد از آن موبایل خودش کامپیوتر را پیدا می‌کند.</span><span data-l="en">Scan the QR once; after that the phone finds your PC by itself.</span></div>
+ <div class="f"><i>💬</i><b data-l="fa">فایل و متن</b><b data-l="en">Files and text</b><span data-l="fa">لینک و یادداشت را هم بفرستید و هر چیزی را از منوی «اشتراک‌گذاری» بفرستید.</span><span data-l="en">Send links and notes too, and share anything from the phone's Share menu.</span></div>
+ <div class="f"><i>🔄</i><b data-l="fa">بروزرسانی با یک دکمه</b><b data-l="en">One-tap updates</b><span data-l="fa">نسخهٔ جدید که بیاید، یک دکمه می‌بینید؛ تأیید کنید تا خودش نصب شود.</span><span data-l="en">When a new version is out you get a button; confirm and it installs itself.</span></div>
+</div>
+
+<div class="steps">
+ <div data-l="fa">برنامه را روی ویندوز باز کنید؛ کد QR نمایش داده می‌شود.</div><div data-l="en">Open the app on Windows; a QR code appears.</div>
+ <div data-l="fa">برنامه را روی موبایل باز کنید و QR را اسکن کنید.</div><div data-l="en">Open the app on your phone and scan the QR.</div>
+ <div data-l="fa">فایل و متن را در هر دو جهت بفرستید.</div><div data-l="en">Send files and text both ways.</div>
+</div>
 
 <div class="menu">
  <button data-open="how"><span data-l="fa">روش کار</span><span data-l="en">How it works</span></button>
@@ -71,8 +94,8 @@ html[lang=fa] [data-l=fa],html[lang=en] [data-l=en]{display:revert}
 
 <dialog id="sec"><button class="x" data-close>✕</button>
 <h2><span data-l="fa">امنیت و حریم خصوصی</span><span data-l="en">Security and privacy</span></h2>
-<ul data-l="fa"><li>فایل‌ها مستقیم بین دو دستگاه می‌روند و از هیچ سرور بیرونی عبور نمی‌کنند.</li><li>هر اتصال با یک رمز ۶ رقمی (داخل QR) محافظت می‌شود و با «رمز جدید» همهٔ اتصال‌ها قطع می‌شوند.</li><li>بعد از چند رمز اشتباه، ورود موقتاً قفل می‌شود.</li><li>هیچ حساب کاربری، تبلیغ یا ردیابی‌ای وجود ندارد.</li></ul>
-<ul data-l="en"><li>Files go straight between your two devices, never through an outside server.</li><li>Every connection is protected by a 6-digit PIN (inside the QR). "New PIN" disconnects everyone.</li><li>Too many wrong PINs lock sign-in for a minute.</li><li>No account, no ads, no tracking.</li></ul>
+<ul data-l="fa"><li>فایل‌ها مستقیم بین دو دستگاه می‌روند و از هیچ سرور بیرونی عبور نمی‌کنند.</li><li>جفت‌سازی با رمز ۶ رقمی (داخل QR) انجام می‌شود؛ بعد از آن هر موبایل یک کلید اختصاصی دارد که از برنامهٔ ویندوز قابل حذف است.</li><li>بعد از چند رمز اشتباه، ورود موقتاً قفل می‌شود.</li><li>بروزرسانی‌ها فقط از همین سایت (یا آینهٔ GitHub) دانلود می‌شوند و قبل از نصب با checksum بررسی می‌شوند؛ اندروید هم امضای برنامه را بررسی می‌کند.</li><li>هیچ حساب کاربری، تبلیغ یا ردیابی‌ای وجود ندارد.</li></ul>
+<ul data-l="en"><li>Files go straight between your two devices, never through an outside server.</li><li>Pairing uses a 6-digit PIN (inside the QR); afterwards each phone has its own key that you can remove in the Windows app.</li><li>Too many wrong PINs lock sign-in for a minute.</li><li>Updates are downloaded only from this site (or the GitHub mirror) and checked by checksum before install; Android also verifies the app signature.</li><li>No account, no ads, no tracking.</li></ul>
 <p class="small"><span data-l="fa">ارتباط روی شبکهٔ محلی است؛ در Wi-Fi عمومی و ناشناس از برنامه استفاده نکنید.</span><span data-l="en">Traffic stays on your local network. Avoid public Wi-Fi you don't trust.</span></p>
 </dialog>
 
@@ -99,6 +122,9 @@ document.querySelectorAll("[data-open]").forEach(function(b){b.onclick=function(
 document.querySelectorAll("dialog").forEach(function(dl){
  dl.addEventListener("click",function(e){if(e.target===dl||e.target.hasAttribute("data-close"))dl.close()})});
 apply();
+function mb(n){return (n/1048576).toFixed(1)+" MB"}
+[["windows.json","vw"],["android.json","va"]].forEach(function(p){fetch(p[0],{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+ document.getElementById(p[1]).textContent="v"+j.version+" · "+mb(j.size)}).catch(function(){})});
 // grey out a download button if the file is not on the site yet
 ["dlw","dla"].forEach(function(id){var a=document.getElementById(id);
  fetch(a.getAttribute("href"),{method:"HEAD"}).then(function(r){if(!r.ok)a.classList.add("off")}).catch(function(){})});
