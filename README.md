@@ -1,33 +1,69 @@
-# SharePou
+<div align="center">
 
-انتقال فایل بین موبایل و ویندوز، روی شبکهٔ خودتان؛ بدون اینترنت و بدون حساب کاربری.
-Send files between phone and Windows over your own network. No internet, no account.
+<img src="readme-banner.svg" alt="SharePou" width="100%">
 
-**Download / دانلود:** https://sharepou.pouone.ir
+<a href="https://sharepou.pouone.ir/SharePou-windows-x64.exe"><img src="readme-windows.svg" alt="دانلود برای ویندوز" width="92%"></a>
+<a href="https://sharepou.pouone.ir/SharePou-android.apk"><img src="readme-android.svg" alt="دانلود برای اندروید" width="92%"></a>
+<a href="README.en.md"><img src="readme-english.svg" alt="English guide" width="92%"></a>
 
-## ساختار (مسطح)
+سایت: [sharepou.pouone.ir](https://sharepou.pouone.ir)
+
+[![release](https://img.shields.io/github/v/release/farrokhzad743-dot/SharePou?color=0019b1&label=release)](https://github.com/farrokhzad743-dot/SharePou/releases/latest)
+[![downloads](https://img.shields.io/github/downloads/farrokhzad743-dot/SharePou/total?color=12a461&label=downloads)](https://github.com/farrokhzad743-dot/SharePou/releases)
+[![build](https://img.shields.io/github/actions/workflow/status/farrokhzad743-dot/SharePou/windows.yml?label=windows)](https://github.com/farrokhzad743-dot/SharePou/actions)
+[![build](https://img.shields.io/github/actions/workflow/status/farrokhzad743-dot/SharePou/android.yml?label=android)](https://github.com/farrokhzad743-dot/SharePou/actions)
+
+</div>
+
+<div dir="rtl">
+
+## SharePou چیست؟
+
+فایل و متن را بین موبایل اندروید و ویندوز، روی شبکهٔ خودتان بفرستید؛ بدون اینترنت، بدون حساب کاربری، بدون سرور.
+
+## ویژگی‌ها
+
+- **سریع و مستقیم:** روی Wi-Fi (یا هات‌اسپات کامپیوتر) و با سرعت شبکهٔ خودتان.
+- **یک‌بار جفت‌سازی:** QR را یک بار اسکن کنید؛ بعد از آن موبایل خودش کامپیوتر را پیدا می‌کند، حتی اگر IP عوض شود.
+- **فایل و متن:** لینک و یادداشت هم می‌فرستید؛ از هر برنامهٔ اندروید «اشتراک‌گذاری ← SharePou» کار می‌کند.
+- **پیش‌نمایش عکس، نوار پیشرفت، سرعت و لغو**، پوشهٔ دریافت قابل تغییر، اجرا همراه ویندوز.
+- **بروزرسانی با یک دکمه:** نسخهٔ جدید که بیاید، نوار سبز «بروزرسانی» می‌بینید؛ تأیید کنید تا خودش نصب شود.
+- **امن:** رمز ۶ رقمی برای جفت‌سازی، کلید اختصاصی برای هر گوشی (قابل حذف)، تأیید checksum در بروزرسانی.
+
+## نصب
+
+1. فایل ویندوز را دانلود و اجرا کنید (اگر SmartScreen هشدار داد: *More info ← Run anyway*؛ در فایروال «Private networks» را مجاز کنید).
+2. APK را روی گوشی نصب کنید (اجازهٔ نصب از منبع ناشناس).
+3. در ویندوز QR نمایش داده می‌شود؛ در برنامهٔ موبایل «اسکن» را بزنید یا «پیدا کردن خودکار».
+
+## ساختار ریپو (مسطح)
 
 | فایل | کار |
 |---|---|
-| `sharepou.py` | برنامهٔ ویندوز + سرور انتقال + صفحهٔ وب (همه در یک فایل) |
-| `MainActivity.java` | برنامهٔ اندروید (یک فایل) |
-| `AndroidManifest.xml`, `build.gradle`, `settings.gradle`, `gradle.properties`, `sharepou.jks` | بیلد اندروید |
-| `index.html`, `logo.svg`, `logo.png`, `CNAME` | سایت |
-| `.github/workflows/` | `windows.yml`، `android.yml`، `site.yml` (جدا از هم) |
+| `sharepou.py` | برنامهٔ ویندوز + سرور + رابط وب |
+| `MainActivity.java` | برنامهٔ اندروید |
+| `AndroidManifest.xml`، `build.gradle`، `settings.gradle`، `gradle.properties`، `sharepou.jks` | بیلد اندروید |
+| `index.html`، `logo.*`، `CNAME`، `readme-*.svg` | سایت و ظاهر README |
+| `.github/workflows/` | بیلد و انتشار خودکار |
 
-## Build and automatic updates
-Push to GitHub. `windows.yml` and `android.yml` build the exe/apk, stamp the version `1.0.<run number>`, and publish the file plus `windows.json` / `android.json` (version, sha256, size, notes) to the `latest` release. `site.yml` then copies all of them onto the site.
+## انتشار خودکار
 
-Users never open GitHub: the apps read `<site>/windows.json` / `android.json` (GitHub release as a fallback mirror). When a newer version exists a green bar appears with an **Update** button; after confirming, the app downloads the file, checks size + SHA-256, and installs it itself (Windows: swaps the exe and restarts; Android: system installer, signature must match, so keep `sharepou.jks` unchanged).
-Download URLs are hard-coded in the apps; the JSON only supplies version/sha256/size/notes.
+با هر push روی شاخهٔ اصلی: بیلد ویندوز و اندروید ← شمارهٔ نسخه `1.0.<تعداد کامیت>` ← انتشار در Releases (`v1.0.N` با changelog خودکار از کامیت‌ها) ← انتشار روی سایت ← نمایش دکمهٔ بروزرسانی در برنامه‌های نصب‌شده. شاخهٔ `latest` یک انتشار «غلتان» برای خود برنامه‌هاست.
+فعال‌سازی یک‌باره: Settings ← Pages ← Source: **GitHub Actions**.
 
-Enable once: Settings -> Pages -> Source: **GitHub Actions** (+ DNS CNAME `sharepou` -> `farrokhzad743-dot.github.io`, custom domain `sharepou.pouone.ir`).
-Android: the first time, the phone asks to "allow installing unknown apps" for SharePou.
+## اجرا از سورس
 
-Run locally: `pip install qrcode pystray Pillow` then `python sharepou.py` (`--headless` for server only).
+`pip install qrcode pystray Pillow` سپس `python sharepou.py` (با `--headless` فقط سرور).
 
-## Security
-- Pairing: 6-digit PIN (in the QR), lockout after 5 wrong tries/min. Each phone then gets its own random token (stored hashed on the PC); remove a phone in the Windows app, or "New PIN" for a fresh code.
-- Only the PC itself can manage files/settings/updates; phones can only upload to the inbox, send text and download shared files.
-- Path traversal, DNS-rebinding (Host check) and CSRF (custom header) guarded; uploads are written to a temp part file and renamed only when complete.
-- Updates: HTTPS source, hard-coded URLs, size + SHA-256 verified before install; Android also enforces same-signature.
+## امنیت
+
+- جفت‌سازی با رمز ۶ رقمی (قفل بعد از ۵ تلاش اشتباه در دقیقه)؛ هر گوشی توکن اختصاصی دارد (روی کامپیوتر هش ذخیره می‌شود).
+- فقط خود کامپیوتر فایل‌ها/تنظیمات/بروزرسانی را مدیریت می‌کند؛ گوشی فقط ارسال، دریافت و متن.
+- محافظت در برابر path traversal، DNS rebinding و CSRF؛ آپلود به‌صورت موقت و بعد rename.
+- بروزرسانی: آدرس‌های ثابت داخل برنامه، تأیید اندازه و SHA-256، و در اندروید تطابق امضا.
+
+## مجوز
+
+رایگان برای استفادهٔ شخصی و کاری؛ تغییر نام یا فروش مجدد بدون اجازه مجاز نیست. «همان‌طور که هست» ارائه می‌شود.
+
+</div>
