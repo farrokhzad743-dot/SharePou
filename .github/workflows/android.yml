@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - name: Accept Android SDK licenses (the runner already has the SDK)
@@ -22,8 +23,11 @@ jobs:
           cp MainActivity.java build-src/ir/pouone/sharepou/
           mkdir -p build-res/mipmap-xxxhdpi
           cp logo.png build-res/mipmap-xxxhdpi/ic_launcher.png
-      - name: Build (version = run number, so every build is a newer update)
-        run: gradle assembleRelease --no-daemon --stacktrace -PappVersionCode=${{ github.run_number }} -PappVersionName=1.0.${{ github.run_number }}
+      - name: Version = number of commits (same for Windows and Android builds of one commit, always increasing)
+        id: v
+        run: echo "n=$(git rev-list --count HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Build
+        run: gradle assembleRelease --no-daemon --stacktrace -PappVersionCode=${{ steps.v.outputs.n }} -PappVersionName=1.0.${{ steps.v.outputs.n }}
       - name: Check the APK
         run: |
           APK=$(ls build/outputs/apk/release/*.apk | head -1)
@@ -41,7 +45,7 @@ jobs:
                      'notes': notes, 'date': datetime.date.today().isoformat()}, open('android.json', 'w'))
           PY
           cat android.json
-        env: { RUN: '${{ github.run_number }}' }
+        env: { RUN: '${{ steps.v.outputs.n }}' }
       - uses: actions/upload-artifact@v4
         with: { name: SharePou-android, path: 'SharePou-android.apk' }
       - name: Publish to the "latest" release
@@ -49,3 +53,10 @@ jobs:
         run: |
           gh release create latest --title "SharePou" --notes "Latest builds" --target "$GITHUB_SHA" || true
           gh release upload latest SharePou-android.apk android.json --clobber
+          gh release edit latest --prerelease --title "SharePou (rolling build, used by in-app updates)" || true
+      - name: Versioned release (changelog from commits)
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V=v1.0.${{ steps.v.outputs.n }}
+          gh release create "$V" --target "$GITHUB_SHA" --title "SharePou $V" --generate-notes --latest || true
+          gh release upload "$V" SharePou-android.apk --clobber

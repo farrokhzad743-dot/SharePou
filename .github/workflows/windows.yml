@@ -12,13 +12,18 @@ jobs:
       MSYS_NO_PATHCONV: '1'
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install -r requirements.txt
-      - name: Build exe (version = run number, so every build is a newer update)
+      - name: Version = number of commits (same for Windows and Android builds of one commit, always increasing)
+        id: v
+        shell: bash
+        run: echo "n=$(git rev-list --count HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Build exe
         shell: bash
         run: |
-          sed -i 's/^VERSION = ".*"/VERSION = "1.0.${{ github.run_number }}"/' sharepou.py
+          sed -i 's/^VERSION = ".*"/VERSION = "1.0.${{ steps.v.outputs.n }}"/' sharepou.py
           grep -n '^VERSION = ' sharepou.py
           python -c "from PIL import Image; Image.open('logo.png').save('logo.ico', sizes=[(16,16),(32,32),(48,48),(64,64),(128,128),(256,256)])"
           pyinstaller --onefile --windowed --name SharePou --icon logo.ico --add-data "logo.png;." --hidden-import pystray._win32 sharepou.py
@@ -26,7 +31,7 @@ jobs:
           ls -l SharePou-windows-x64.exe
       - name: Write windows.json (what the app checks for updates)
         shell: bash
-        env: { RUN: '${{ github.run_number }}' }
+        env: { RUN: '${{ steps.v.outputs.n }}' }
         run: |
           python - <<'PY'
           import hashlib, json, os, subprocess, datetime
@@ -63,3 +68,11 @@ jobs:
         run: |
           gh release create latest --title "SharePou" --notes "Latest builds" --target "$GITHUB_SHA" || true
           gh release upload latest SharePou-windows-x64.exe windows.json --clobber
+          gh release edit latest --prerelease --title "SharePou (rolling build, used by in-app updates)" || true
+      - name: Versioned release (changelog from commits)
+        shell: bash
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V=v1.0.${{ steps.v.outputs.n }}
+          gh release create "$V" --target "$GITHUB_SHA" --title "SharePou $V" --generate-notes --latest || true
+          gh release upload "$V" SharePou-windows-x64.exe --clobber
